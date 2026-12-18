@@ -647,12 +647,15 @@
     const freqStep = safeNumber(freqStepInput.value, 0, -10000, 10000);
     const volStep = safeNumber(volStepInput.value, 0, -1, 1);
     const minGain = safeNumber(minGainInput.value, 0.001, 0, 1);
-    const hasExisting = channelGrid.lastElementChild !== null;
-    const sourceParams = (cloneLastCheckbox.checked && hasExisting) ? getLastChannelParams() : { ...DEFAULT_PARAMS };
+    const lastParams = channelGrid.lastElementChild ? getLastChannelParams() : null;
+    const baseParams = (cloneLastCheckbox.checked && lastParams)
+      ? { ...lastParams }
+      : { ...DEFAULT_PARAMS };
 
-    let nextStart = sourceParams.fStart;
-    let nextEnd = sourceParams.fEnd;
-    let nextGain = roundGain(sourceParams.gainVal, minGain);
+    // Always anchor volume stepping to the last channel's current gain when one exists
+    let nextGain = lastParams ? roundGain(lastParams.gainVal, minGain) : roundGain(baseParams.gainVal, minGain);
+    let nextStart = baseParams.fStart;
+    let nextEnd = baseParams.fEnd;
     const items = [];
 
     for (let i = 0; i < safeCount; i++) {
@@ -663,7 +666,7 @@
       }
 
       items.push({
-        ...sourceParams,
+        ...baseParams,
         fStart: nextStart,
         fEnd: nextEnd,
         gainVal: nextGain
