@@ -6,20 +6,20 @@
 <title>Tone Generator</title>
 <style>
   :root {
-    --bg-page: #c9d2de;
-    --window-bg: #eceff4;
-    --header-bg: linear-gradient(to bottom, #4a75b5, #2b4f8c);
-    --header-border: #1e3763;
-    --panel-bg: #ffffff;
-    --panel-border: #b0bcd0;
-    --text-main: #1c2833;
-    --text-muted: #5a6b82;
-    --btn-blue-top: #6ba8f0;
-    --btn-blue-bot: #2964c9;
-    --btn-red-top: #f57979;
-    --btn-red-bot: #c92a2a;
-    --btn-gray-top: #f4f6fa;
-    --btn-gray-bot: #d0d7e5;
+    --bg-page: #0a0c10;
+    --window-bg: #11161f;
+    --header-bg: linear-gradient(to bottom, #243857, #142034);
+    --header-border: #2a3f60;
+    --panel-bg: #07090d;
+    --panel-border: #273449;
+    --text-main: #d8e2f0;
+    --text-muted: #7f93b0;
+    --btn-blue-top: #3b76c4;
+    --btn-blue-bot: #1d4682;
+    --btn-red-top: #b83a3a;
+    --btn-red-bot: #7d1d1d;
+    --btn-gray-top: #2c3748;
+    --btn-gray-bot: #1b222e;
   }
 
   * {
@@ -30,9 +30,9 @@
 
   body {
     background-color: var(--bg-page);
-    background-image: linear-gradient(to bottom, #dbe3ed 0%, #b8c5d6 100%);
+    background-image: linear-gradient(to bottom, #0d1118 0%, #05070a 100%);
     color: var(--text-main);
-    font-family: Tahoma, Arial, Helvetica, sans-serif;
+    font-family: "DejaVu Sans", "Roboto Mono", Tahoma, Arial, sans-serif;
     padding: 24px;
     min-height: 100vh;
   }
@@ -41,13 +41,13 @@
     max-width: 980px;
     margin: 0 auto;
     background: var(--window-bg);
-    border: 1px solid #7d8ea6;
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid #2c3b52;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     overflow: hidden;
   }
 
-  /* 2009 Web 2.0 Header */
+  /* Retro Dark Header */
   header {
     background: var(--header-bg);
     border-bottom: 1px solid var(--header-border);
@@ -57,8 +57,8 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
-    color: white;
-    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+    color: #eef4fc;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
   }
 
   .brand h1 {
@@ -69,88 +69,135 @@
 
   .brand p {
     font-size: 0.75rem;
-    color: #d2e1f8;
+    color: #9cb4d6;
     margin-top: 2px;
   }
 
   .control-dock {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 14px;
   }
 
   .timer-box {
-    background: #111a2c;
-    border: 1px solid #080d16;
+    background: #05070a;
+    border: 1px solid #253349;
     border-radius: 4px;
     padding: 6px 12px;
     text-align: right;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
   }
 
   #masterTimer {
-    font-family: "Courier New", Courier, monospace;
+    font-family: "Roboto Mono", "Courier New", Courier, monospace;
     font-size: 1.4rem;
     font-weight: bold;
     color: #4cd137;
-    text-shadow: 0 0 6px rgba(76, 209, 55, 0.5);
+    text-shadow: 0 0 6px rgba(76, 209, 55, 0.45);
     line-height: 1.1;
   }
 
   #masterStatus {
     font-size: 0.65rem;
     text-transform: uppercase;
-    color: #8da4c4;
+    color: #7d92b0;
     letter-spacing: 0.5px;
   }
 
   .dock-buttons {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
-  /* Glossy Web 2.0 Buttons */
+  .add-batch-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(5, 7, 10, 0.65);
+    border: 1px solid #2b3c56;
+    border-radius: 4px;
+    padding: 4px 6px 4px 8px;
+  }
+
+  .clone-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    color: #c8d7ec;
+    cursor: pointer;
+    user-select: none;
+    padding-right: 4px;
+  }
+
+  .clone-toggle input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+    accent-color: #4a89dc;
+  }
+
+  #addCountInput {
+    width: 68px;
+    background: #06090e;
+    border: 1px solid #354968;
+    border-radius: 3px;
+    color: #e6eef8;
+    font-family: "Roboto Mono", "Courier New", monospace;
+    font-size: 0.8rem;
+    padding: 5px 6px;
+    outline: none;
+  }
+
+  #addCountInput:focus {
+    border-color: #5b9bf0;
+    box-shadow: 0 0 4px rgba(91, 155, 240, 0.35);
+  }
+
+  /* Glossy Dark Buttons */
   button {
     cursor: pointer;
-    font-family: Tahoma, Arial, sans-serif;
+    font-family: "DejaVu Sans", Tahoma, Arial, sans-serif;
     font-size: 0.8rem;
     font-weight: bold;
     padding: 7px 14px;
     border-radius: 4px;
     border: 1px solid;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 3px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 4px rgba(0, 0, 0, 0.45);
     transition: filter 0.1s ease;
   }
 
   button:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.1);
   }
 
   button:active {
-    filter: brightness(0.92);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    filter: brightness(0.9);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
   }
 
   .btn-toggle.is-stopped {
-    background: linear-gradient(to bottom, #72bc61, #388a28);
-    border-color: #2b6d1e;
-    color: white;
-    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+    background: linear-gradient(to bottom, #3e8e41, #235c26);
+    border-color: #19421b;
+    color: #f0fff0;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
   }
 
   .btn-toggle.is-running {
     background: linear-gradient(to bottom, var(--btn-red-top), var(--btn-red-bot));
-    border-color: #9a1f1f;
-    color: white;
-    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+    border-color: #561212;
+    color: #fff2f2;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
   }
 
   .btn-add {
     background: linear-gradient(to bottom, var(--btn-blue-top), var(--btn-blue-bot));
-    border-color: #1b4b9b;
-    color: white;
-    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+    border-color: #14325e;
+    color: #f2f7ff;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
   }
 
   /* Main Workspace Grid */
@@ -167,8 +214,8 @@
   .channel-card {
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -176,32 +223,32 @@
   }
 
   .channel-card.active-playback {
-    border-color: #3b82f6;
-    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-color: #4f94f7;
+    box-shadow: 0 0 10px rgba(79, 148, 247, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e1e7ef;
+    border-bottom: 1px solid #1d2838;
     padding-bottom: 6px;
   }
 
   .card-title {
     font-size: 0.82rem;
     font-weight: bold;
-    color: #2b4f8c;
+    color: #79aef7;
     text-transform: uppercase;
+    font-family: "Roboto Mono", monospace;
   }
 
   .btn-delete {
-    background: linear-gradient(to bottom, #fff, #e6ecf5);
-    border-color: #b0bcd0;
-    color: #c92a2a;
+    background: linear-gradient(to bottom, #242b38, #141922);
+    border-color: #364358;
+    color: #f07178;
     padding: 2px 6px;
     font-size: 0.75rem;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
   }
 
   .param-grid {
@@ -228,39 +275,40 @@
   }
 
   input[type="number"], select {
-    background: #fdfdfd;
-    border: 1px solid #a4b3c6;
+    background: #0d121a;
+    border: 1px solid #2b384d;
     border-radius: 3px;
     color: var(--text-main);
     padding: 5px 6px;
     font-size: 0.8rem;
-    font-family: Tahoma, Arial, sans-serif;
+    font-family: "Roboto Mono", Tahoma, Arial, sans-serif;
     width: 100%;
     outline: none;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
   }
 
   input[type="number"]:focus, select:focus {
-    border-color: #3b82f6;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 4px rgba(59, 130, 246, 0.4);
+    border-color: #4f94f7;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65), 0 0 5px rgba(79, 148, 247, 0.35);
   }
 
   .status-badge {
-    background: #eef2f7;
-    border: 1px solid #cbd5e1;
+    background: #0c1118;
+    border: 1px solid #202c3d;
     border-radius: 3px;
     padding: 4px;
     font-size: 0.72rem;
     text-align: center;
-    color: #334155;
+    color: #93a7c4;
     font-style: italic;
+    font-family: "Roboto Mono", monospace;
   }
 
   .card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #e1e7ef;
+    border-top: 1px solid #1d2838;
     padding-top: 8px;
     margin-top: 2px;
   }
@@ -275,6 +323,7 @@
     width: 13px;
     height: 13px;
     cursor: pointer;
+    accent-color: #4f94f7;
   }
 
   .checkbox-group label {
@@ -287,13 +336,12 @@
 
   .btn-preview {
     background: linear-gradient(to bottom, var(--btn-gray-top), var(--btn-gray-bot));
-    border-color: #a4b3c6;
-    color: #2b3a4a;
+    border-color: #3a4961;
+    color: #d8e2f0;
     padding: 5px 10px;
     font-size: 0.72rem;
   }
 </style>
-<link rel="icon" type="image/png" href="icon.png">
 </head>
 <body>
 
@@ -312,7 +360,14 @@
 
       <div class="dock-buttons">
         <button class="btn-toggle is-stopped" id="togglePlaybackBtn">▶ Play All</button>
-        <button class="btn-add" id="addChannelBtn">+ Add Channel</button>
+        <div class="add-batch-group">
+          <label class="clone-toggle" title="Copy settings from the last channel when adding">
+            <input type="checkbox" id="cloneLastCheckbox">
+            Same as last
+          </label>
+          <input type="number" id="addCountInput" value="1" min="1" max="500" step="1" title="Number of channels to add (1–500)">
+          <button class="btn-add" id="addChannelBtn">+ Add Channel</button>
+        </div>
       </div>
     </div>
   </header>
@@ -323,6 +378,18 @@
 </div>
 
 <script>
+  const DEFAULT_PARAMS = {
+    fStart: 440,
+    fEnd: 140,
+    wave: 'sine',
+    curve: 'linear',
+    delay: 0,
+    dur: 1,
+    interval: 0.5,
+    gainVal: 0.5,
+    loop: false
+  };
+
   let audioCtx = null;
   let sequenceStartTime = null;
   let isPlaying = false;
@@ -333,6 +400,8 @@
 
   const channelGrid = document.getElementById('channelGrid');
   const addChannelBtn = document.getElementById('addChannelBtn');
+  const addCountInput = document.getElementById('addCountInput');
+  const cloneLastCheckbox = document.getElementById('cloneLastCheckbox');
   const togglePlaybackBtn = document.getElementById('togglePlaybackBtn');
   const masterTimerEl = document.getElementById('masterTimer');
   const masterStatusEl = document.getElementById('masterStatus');
@@ -342,6 +411,12 @@
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
     return audioCtx;
+  }
+
+  function safeNumber(value, fallback, min = -Infinity, max = Infinity) {
+    const num = parseFloat(value);
+    if (!Number.isFinite(num)) return fallback;
+    return Math.min(max, Math.max(min, num));
   }
 
   function formatTime(sec) {
@@ -357,7 +432,47 @@
     timerAnimationId = requestAnimationFrame(updateMasterTimer);
   }
 
-  function createChannelCard(id) {
+  function getChannelParams(card) {
+    return {
+      fStart: safeNumber(card.querySelector('.startFreq').value, DEFAULT_PARAMS.fStart, 20, 20000),
+      fEnd: safeNumber(card.querySelector('.endFreq').value, DEFAULT_PARAMS.fEnd, 20, 20000),
+      wave: card.querySelector('.waveType').value,
+      curve: card.querySelector('.rampType').value,
+      delay: safeNumber(card.querySelector('.startTime').value, DEFAULT_PARAMS.delay, 0, 3600),
+      dur: safeNumber(card.querySelector('.duration').value, DEFAULT_PARAMS.dur, 0.02, 3600),
+      interval: safeNumber(card.querySelector('.interval').value, DEFAULT_PARAMS.interval, 0, 3600),
+      gainVal: safeNumber(card.querySelector('.volume').value, DEFAULT_PARAMS.gainVal, 0, 1),
+      loop: card.querySelector('.loop').checked
+    };
+  }
+
+  function getLastChannelParams() {
+    const lastCard = channelGrid.lastElementChild;
+    if (!lastCard) return { ...DEFAULT_PARAMS };
+    return getChannelParams(lastCard);
+  }
+
+  function updateBadgeText(state, text) {
+    const badge = state.card.querySelector('.status-badge');
+    if (text) {
+      badge.textContent = text;
+    } else {
+      const delay = safeNumber(state.card.querySelector('.startTime').value, 0, 0, 3600);
+      badge.textContent = `Triggers at ${formatTime(delay)}`;
+    }
+  }
+
+  function stopChannelOscillators(state) {
+    state.oscSet.forEach((osc) => {
+      try {
+        osc.onended = null;
+        osc.stop();
+      } catch (_) {}
+    });
+    state.oscSet.clear();
+  }
+
+  function createChannelCard(id, params = DEFAULT_PARAMS) {
     const card = document.createElement('div');
     card.className = 'channel-card';
     card.dataset.id = id;
@@ -371,50 +486,50 @@
       <div class="param-grid">
         <div class="field">
           <label>Start Freq (Hz)</label>
-          <input type="number" class="startFreq" value="440" step="1" min="20" max="20000">
+          <input type="number" class="startFreq" value="${params.fStart}" step="1" min="20" max="20000">
         </div>
 
         <div class="field">
           <label>End Freq (Hz)</label>
-          <input type="number" class="endFreq" value="140" step="1" min="20" max="20000">
+          <input type="number" class="endFreq" value="${params.fEnd}" step="1" min="20" max="20000">
         </div>
 
         <div class="field">
           <label>Waveform</label>
           <select class="waveType">
-            <option value="sine">Sine</option>
-            <option value="triangle">Triangle</option>
-            <option value="sawtooth">Sawtooth</option>
-            <option value="square">Square</option>
+            <option value="sine" ${params.wave === 'sine' ? 'selected' : ''}>Sine</option>
+            <option value="triangle" ${params.wave === 'triangle' ? 'selected' : ''}>Triangle</option>
+            <option value="sawtooth" ${params.wave === 'sawtooth' ? 'selected' : ''}>Sawtooth</option>
+            <option value="square" ${params.wave === 'square' ? 'selected' : ''}>Square</option>
           </select>
         </div>
 
         <div class="field">
           <label>Sweep Curve</label>
           <select class="rampType">
-            <option value="linear">Linear</option>
-            <option value="exponential">Exponential</option>
+            <option value="linear" ${params.curve === 'linear' ? 'selected' : ''}>Linear</option>
+            <option value="exponential" ${params.curve === 'exponential' ? 'selected' : ''}>Exponential</option>
           </select>
         </div>
 
         <div class="field">
           <label>Delay (s)</label>
-          <input type="number" class="startTime" value="0" step="0.1" min="0">
+          <input type="number" class="startTime" value="${params.delay}" step="0.1" min="0">
         </div>
 
         <div class="field">
           <label>Duration (s)</label>
-          <input type="number" class="duration" value="1" step="0.1" min="0.1">
+          <input type="number" class="duration" value="${params.dur}" step="0.1" min="0.02">
         </div>
 
         <div class="field">
           <label>Interval (s)</label>
-          <input type="number" class="interval" value="0.5" step="0.1" min="0">
+          <input type="number" class="interval" value="${params.interval}" step="0.1" min="0">
         </div>
 
         <div class="field">
           <label>Gain (0–1)</label>
-          <input type="number" class="volume" value="0.5" step="0.1" min="0" max="1">
+          <input type="number" class="volume" value="${params.gainVal}" step="0.1" min="0" max="1">
         </div>
 
         <div class="field full">
@@ -424,39 +539,35 @@
 
       <div class="card-footer">
         <div class="checkbox-group">
-          <input type="checkbox" class="loop" id="loop-${id}">
+          <input type="checkbox" class="loop" id="loop-${id}" ${params.loop ? 'checked' : ''}>
           <label for="loop-${id}">Loop</label>
         </div>
         <button class="btn-preview">Preview Tone</button>
       </div>
     `;
 
+    const state = { card, timerId: null, oscSet: new Set(), removed: false };
+    channelMap.set(id, state);
+
     card.querySelector('.btn-delete').addEventListener('click', () => removeChannel(id));
 
     const delayInput = card.querySelector('.startTime');
-    const statusBadge = card.querySelector('.status-badge');
-    const updateBadge = () => {
-      const val = parseFloat(delayInput.value) || 0;
-      statusBadge.textContent = `Triggers at ${formatTime(val)}`;
-    };
-    delayInput.addEventListener('input', updateBadge);
-    updateBadge();
+    delayInput.addEventListener('input', () => {
+      if (!isPlaying) updateBadgeText(state);
+    });
+    updateBadgeText(state);
 
     card.querySelector('.btn-preview').addEventListener('click', () => {
       const ctx = getAudioContext();
       if (ctx.state === 'suspended') ctx.resume();
-      playSweep(
-        ctx,
-        parseFloat(card.querySelector('.startFreq').value),
-        parseFloat(card.querySelector('.endFreq').value),
-        card.querySelector('.rampType').value,
-        card.querySelector('.waveType').value,
-        parseFloat(card.querySelector('.duration').value),
-        parseFloat(card.querySelector('.volume').value)
-      );
+      const currentParams = getChannelParams(card);
+      const osc = playSweep(ctx, currentParams.fStart, currentParams.fEnd, currentParams.curve, currentParams.wave, currentParams.dur, currentParams.gainVal);
+      state.oscSet.add(osc);
+      osc.onended = () => {
+        state.oscSet.delete(osc);
+      };
     });
 
-    channelMap.set(id, { card, timerId: null, osc: null, removed: false });
     return card;
   }
 
@@ -467,15 +578,27 @@
     });
   }
 
-  function addChannel() {
-    channelCounter += 1;
-    const id = channelCounter;
-    const card = createChannelCard(id);
-    channelGrid.appendChild(card);
+  function addChannels(count = 1) {
+    const safeCount = Math.floor(safeNumber(count, 1, 1, 500));
+    addCountInput.value = safeCount;
+
+    const sourceParams = cloneLastCheckbox.checked ? getLastChannelParams() : DEFAULT_PARAMS;
+    const fragment = document.createDocumentFragment();
+    const newIds = [];
+
+    for (let i = 0; i < safeCount; i++) {
+      channelCounter += 1;
+      const id = channelCounter;
+      const card = createChannelCard(id, sourceParams);
+      fragment.appendChild(card);
+      newIds.push(id);
+    }
+
+    channelGrid.appendChild(fragment);
     renumberChannels();
 
     if (isPlaying) {
-      scheduleChannel(id);
+      newIds.forEach((id) => scheduleChannel(id));
     }
   }
 
@@ -484,9 +607,7 @@
     if (!state) return;
     state.removed = true;
     if (state.timerId) clearTimeout(state.timerId);
-    if (state.osc) {
-      try { state.osc.stop(); } catch (_) {}
-    }
+    stopChannelOscillators(state);
     state.card.remove();
     channelMap.delete(id);
     renumberChannels();
@@ -495,6 +616,7 @@
   function playSweep(ctx, fStart, fEnd, curve, wave, dur, gainVal) {
     const t0 = ctx.currentTime;
     const t1 = t0 + dur;
+    const fade = Math.min(0.015, dur / 4);
     const osc = ctx.createOscillator();
     const amp = ctx.createGain();
 
@@ -509,46 +631,51 @@
       }
     }
 
-    amp.gain.setValueAtTime(gainVal, t0);
+    const peak = Math.max(0.0001, gainVal);
+    amp.gain.setValueAtTime(0.0001, t0);
+    amp.gain.linearRampToValueAtTime(peak, t0 + fade);
+    amp.gain.setValueAtTime(peak, Math.max(t0 + fade, t1 - fade));
+    amp.gain.linearRampToValueAtTime(0.0001, t1);
+
     osc.connect(amp);
     amp.connect(ctx.destination);
     osc.start(t0);
-    osc.stop(t1);
+    osc.stop(t1 + 0.02);
     return osc;
   }
 
   function scheduleChannel(id) {
     const state = channelMap.get(id);
     if (!state) return;
-    const card = state.card;
 
     function runLoop() {
       if (!isPlaying || state.removed) return;
       const ctx = getAudioContext();
-      const fStart = parseFloat(card.querySelector('.startFreq').value);
-      const fEnd = parseFloat(card.querySelector('.endFreq').value);
-      const curve = card.querySelector('.rampType').value;
-      const wave = card.querySelector('.waveType').value;
-      const dur = parseFloat(card.querySelector('.duration').value);
-      const gainVal = parseFloat(card.querySelector('.volume').value);
-      const loop = card.querySelector('.loop').checked;
-      const interval = parseFloat(card.querySelector('.interval').value) || 0;
+      const params = getChannelParams(state.card);
 
-      card.classList.add('active-playback');
-      const osc = playSweep(ctx, fStart, fEnd, curve, wave, dur, gainVal);
-      state.osc = osc;
+      state.card.classList.add('active-playback');
+      updateBadgeText(state, `Playing (${params.fStart}Hz -> ${params.fEnd}Hz)`);
+
+      const osc = playSweep(ctx, params.fStart, params.fEnd, params.curve, params.wave, params.dur, params.gainVal);
+      state.oscSet.add(osc);
 
       osc.onended = () => {
-        state.osc = null;
-        if (state.removed) return;
-        card.classList.remove('active-playback');
-        if (loop && isPlaying) {
-          state.timerId = setTimeout(runLoop, interval * 1000);
+        state.oscSet.delete(osc);
+        if (state.removed || !isPlaying) return;
+        state.card.classList.remove('active-playback');
+        if (params.loop) {
+          updateBadgeText(state, `Waiting ${params.interval}s...`);
+          state.timerId = setTimeout(runLoop, params.interval * 1000);
+        } else {
+          updateBadgeText(state, 'Finished');
         }
       };
     }
 
-    const delay = parseFloat(card.querySelector('.startTime').value) || 0;
+    const delay = safeNumber(state.card.querySelector('.startTime').value, 0, 0, 3600);
+    if (delay > 0) {
+      updateBadgeText(state, `Queued (${formatTime(delay)})`);
+    }
     state.timerId = setTimeout(runLoop, delay * 1000);
   }
 
@@ -581,7 +708,9 @@
     channelMap.forEach((state) => {
       if (state.timerId) clearTimeout(state.timerId);
       state.timerId = null;
+      stopChannelOscillators(state);
       state.card.classList.remove('active-playback');
+      updateBadgeText(state);
     });
 
     if (audioCtx) {
@@ -599,11 +728,13 @@
     }
   }
 
-  addChannelBtn.addEventListener('click', addChannel);
+  addChannelBtn.addEventListener('click', () => addChannels(addCountInput.value));
+  addCountInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addChannels(addCountInput.value);
+  });
   togglePlaybackBtn.addEventListener('click', togglePlayback);
 
-  addChannel();
-  addChannel();
+  addChannels(2);
 </script>
 
 </body>
