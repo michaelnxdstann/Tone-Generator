@@ -38,7 +38,7 @@
   }
 
   .container {
-    max-width: 980px;
+    max-width: 1180px;
     margin: 0 auto;
     background: var(--window-bg);
     border: 1px solid #2c3b52;
@@ -47,7 +47,6 @@
     overflow: hidden;
   }
 
-  /* Retro Dark Header */
   header {
     background: var(--header-bg);
     border-bottom: 1px solid var(--header-border);
@@ -115,6 +114,7 @@
   .add-batch-group {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
     background: rgba(5, 7, 10, 0.65);
     border: 1px solid #2b3c56;
@@ -131,6 +131,7 @@
     cursor: pointer;
     user-select: none;
     padding-right: 4px;
+    text-transform: uppercase;
   }
 
   .clone-toggle input[type="checkbox"] {
@@ -140,8 +141,17 @@
     accent-color: #4a89dc;
   }
 
-  #addCountInput {
-    width: 68px;
+  .mini-label {
+    font-size: 0.7rem;
+    color: #9cb4d6;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  #addCountInput,
+  #volStepInput,
+  #minGainInput,
+  #freqStepInput {
     background: #06090e;
     border: 1px solid #354968;
     border-radius: 3px;
@@ -152,12 +162,27 @@
     outline: none;
   }
 
-  #addCountInput:focus {
+  #addCountInput {
+    width: 58px;
+  }
+
+  #volStepInput,
+  #minGainInput {
+    width: 72px;
+  }
+
+  #freqStepInput {
+    width: 74px;
+  }
+
+  #addCountInput:focus,
+  #volStepInput:focus,
+  #minGainInput:focus,
+  #freqStepInput:focus {
     border-color: #5b9bf0;
     box-shadow: 0 0 4px rgba(91, 155, 240, 0.35);
   }
 
-  /* Glossy Dark Buttons */
   button {
     cursor: pointer;
     font-family: "DejaVu Sans", Tahoma, Arial, sans-serif;
@@ -200,14 +225,13 @@
     text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
   }
 
-  /* Main Workspace Grid */
   main {
     padding: 20px;
   }
 
   #channelGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 16px;
   }
 
@@ -247,7 +271,7 @@
     background: linear-gradient(to bottom, #242b38, #141922);
     border-color: #364358;
     color: #f07178;
-    padding: 2px 6px;
+    padding: 2px 7px;
     font-size: 0.75rem;
   }
 
@@ -279,8 +303,8 @@
     border: 1px solid #2b384d;
     border-radius: 3px;
     color: var(--text-main);
-    padding: 5px 6px;
-    font-size: 0.8rem;
+    padding: 6px 8px;
+    font-size: 0.82rem;
     font-family: "Roboto Mono", Tahoma, Arial, sans-serif;
     width: 100%;
     outline: none;
@@ -296,8 +320,8 @@
     background: #0c1118;
     border: 1px solid #202c3d;
     border-radius: 3px;
-    padding: 4px;
-    font-size: 0.72rem;
+    padding: 5px;
+    font-size: 0.74rem;
     text-align: center;
     color: #93a7c4;
     font-style: italic;
@@ -365,7 +389,13 @@
             <input type="checkbox" id="cloneLastCheckbox">
             Same as last
           </label>
-          <input type="number" id="addCountInput" value="1" min="1" max="500" step="1" title="Number of channels to add (1–500)">
+          <span class="mini-label" title="Frequency change per added channel (e.g. 100)">Freq step</span>
+          <input type="number" id="freqStepInput" value="100" min="-10000" max="10000" step="1">
+          <span class="mini-label" title="Volume change per added channel (e.g. -0.01)">Vol step</span>
+          <input type="number" id="volStepInput" value="-0.01" min="-1" max="1" step="0.01">
+          <span class="mini-label" title="Stop stepping volume below this floor (0 allows mute)">Min gain</span>
+          <input type="number" id="minGainInput" value="0.001" min="0" max="1" step="0.001">
+          <input type="number" id="addCountInput" value="2" min="1" max="500" step="1">
           <button class="btn-add" id="addChannelBtn">+ Add Channel</button>
         </div>
       </div>
@@ -379,15 +409,15 @@
 
 <script>
   const DEFAULT_PARAMS = {
-    fStart: 440,
-    fEnd: 140,
+    fStart: 245,
+    fEnd: 245,
     wave: 'sine',
     curve: 'linear',
     delay: 0,
-    dur: 1,
-    interval: 0.5,
-    gainVal: 0.5,
-    loop: false
+    dur: 1000,
+    interval: 0,
+    gainVal: 1,
+    loop: true
   };
 
   let audioCtx = null;
@@ -401,6 +431,9 @@
   const channelGrid = document.getElementById('channelGrid');
   const addChannelBtn = document.getElementById('addChannelBtn');
   const addCountInput = document.getElementById('addCountInput');
+  const freqStepInput = document.getElementById('freqStepInput');
+  const volStepInput = document.getElementById('volStepInput');
+  const minGainInput = document.getElementById('minGainInput');
   const cloneLastCheckbox = document.getElementById('cloneLastCheckbox');
   const togglePlaybackBtn = document.getElementById('togglePlaybackBtn');
   const masterTimerEl = document.getElementById('masterTimer');
@@ -414,9 +447,19 @@
   }
 
   function safeNumber(value, fallback, min = -Infinity, max = Infinity) {
-    const num = parseFloat(value);
+    const num = parseFloat(String(value).replace(',', '.'));
     if (!Number.isFinite(num)) return fallback;
     return Math.min(max, Math.max(min, num));
+  }
+
+  function roundGain(val, minFloor = 0) {
+    const clamped = Math.min(1, Math.max(minFloor, val));
+    const rounded = Math.round(clamped * 1000) / 1000;
+    return rounded < minFloor ? minFloor : rounded;
+  }
+
+  function clampFreq(val) {
+    return Math.round(Math.min(20000, Math.max(20, val)) * 100) / 100;
   }
 
   function formatTime(sec) {
@@ -439,7 +482,7 @@
       wave: card.querySelector('.waveType').value,
       curve: card.querySelector('.rampType').value,
       delay: safeNumber(card.querySelector('.startTime').value, DEFAULT_PARAMS.delay, 0, 3600),
-      dur: safeNumber(card.querySelector('.duration').value, DEFAULT_PARAMS.dur, 0.02, 3600),
+      dur: safeNumber(card.querySelector('.duration').value, DEFAULT_PARAMS.dur, 0.02, 86400),
       interval: safeNumber(card.querySelector('.interval').value, DEFAULT_PARAMS.interval, 0, 3600),
       gainVal: safeNumber(card.querySelector('.volume').value, DEFAULT_PARAMS.gainVal, 0, 1),
       loop: card.querySelector('.loop').checked
@@ -519,7 +562,7 @@
 
         <div class="field">
           <label>Duration (s)</label>
-          <input type="number" class="duration" value="${params.dur}" step="0.1" min="0.02">
+          <input type="number" class="duration" value="${params.dur}" step="1" min="0.02">
         </div>
 
         <div class="field">
@@ -529,7 +572,7 @@
 
         <div class="field">
           <label>Gain (0–1)</label>
-          <input type="number" class="volume" value="${params.gainVal}" step="0.1" min="0" max="1">
+          <input type="number" class="volume" value="${params.gainVal}" step="0.01" min="0" max="1">
         </div>
 
         <div class="field full">
@@ -578,21 +621,16 @@
     });
   }
 
-  function addChannels(count = 1) {
-    const safeCount = Math.floor(safeNumber(count, 1, 1, 500));
-    addCountInput.value = safeCount;
-
-    const sourceParams = cloneLastCheckbox.checked ? getLastChannelParams() : DEFAULT_PARAMS;
+  function appendChannelCards(items) {
     const fragment = document.createDocumentFragment();
     const newIds = [];
 
-    for (let i = 0; i < safeCount; i++) {
+    items.forEach((params) => {
       channelCounter += 1;
       const id = channelCounter;
-      const card = createChannelCard(id, sourceParams);
-      fragment.appendChild(card);
+      fragment.appendChild(createChannelCard(id, params));
       newIds.push(id);
-    }
+    });
 
     channelGrid.appendChild(fragment);
     renumberChannels();
@@ -600,6 +638,39 @@
     if (isPlaying) {
       newIds.forEach((id) => scheduleChannel(id));
     }
+  }
+
+  function addChannels(count = 1, applyInitialStep = false) {
+    const safeCount = Math.floor(safeNumber(count, 1, 1, 500));
+    addCountInput.value = safeCount;
+
+    const freqStep = safeNumber(freqStepInput.value, 0, -10000, 10000);
+    const volStep = safeNumber(volStepInput.value, 0, -1, 1);
+    const minGain = safeNumber(minGainInput.value, 0.001, 0, 1);
+    const hasExisting = channelGrid.lastElementChild !== null;
+    const sourceParams = (cloneLastCheckbox.checked && hasExisting) ? getLastChannelParams() : { ...DEFAULT_PARAMS };
+
+    let nextStart = sourceParams.fStart;
+    let nextEnd = sourceParams.fEnd;
+    let nextGain = roundGain(sourceParams.gainVal, minGain);
+    const items = [];
+
+    for (let i = 0; i < safeCount; i++) {
+      if (i > 0 || applyInitialStep) {
+        nextStart = clampFreq(nextStart + freqStep);
+        nextEnd = clampFreq(nextEnd + freqStep);
+        nextGain = roundGain(nextGain + volStep, minGain);
+      }
+
+      items.push({
+        ...sourceParams,
+        fStart: nextStart,
+        fEnd: nextEnd,
+        gainVal: nextGain
+      });
+    }
+
+    appendChannelCards(items);
   }
 
   function removeChannel(id) {
@@ -728,13 +799,17 @@
     }
   }
 
-  addChannelBtn.addEventListener('click', () => addChannels(addCountInput.value));
+  addChannelBtn.addEventListener('click', () => addChannels(addCountInput.value, true));
   addCountInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') addChannels(addCountInput.value);
+    if (e.key === 'Enter') addChannels(addCountInput.value, true);
   });
   togglePlaybackBtn.addEventListener('click', togglePlayback);
 
-  addChannels(2);
+  appendChannelCards([
+    { ...DEFAULT_PARAMS, fStart: 245, fEnd: 245, gainVal: 1 },
+    { ...DEFAULT_PARAMS, fStart: 345, fEnd: 345, gainVal: 0.99 },
+    { ...DEFAULT_PARAMS, fStart: 445, fEnd: 445, gainVal: 0.98 }
+  ]);
 </script>
 
 </body>
